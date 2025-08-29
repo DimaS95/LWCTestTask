@@ -1,0 +1,19 @@
+.search-and-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filters c-filter-dropdown {
+    flex: 0 0 200px;
+}
+
+.account-btn {
+    margin-right: 5%;
+}

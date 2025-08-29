@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-m-around_medium">
+        <label class="slds-form-element__label" for="search-input" style="margin-bottom: 10px">
+            <lightning-icon 
+                icon-name="action:new_account" 
+                size="x-small" 
+                class="slds-m-right_x-small">
+            </lightning-icon>
+            <b class="search-input-label">Accounts</b>
+        </label>
+        <div class="slds-form-element__control slds-input-icon" style="display: flex;position: relative;">
+            <lightning-icon icon-name="utility:search" style="position: absolute;padding: 5px;" alternative-text="Search" size="x-small"></lightning-icon>
+            <input type="text" id="search-input" oninput={onSearchPhraseChange} style="padding-left: 30px" class="slds-input" placeholder="Search..." />
+        </div>
+    </div>
+</template>

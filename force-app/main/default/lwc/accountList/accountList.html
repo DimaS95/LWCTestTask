@@ -1,0 +1,52 @@
+<template>
+    <lightning-card>
+        <div class="slds-col slds-float_right account-btn">
+            <c-create-account-button></c-create-account-button>
+        </div>
+        <div class="slds-grid slds-grid_align-spread slds-p-around_small">
+            <div class="slds-col">
+                <c-search-input
+                    search-name={searchName}
+                    onsearchinput={getAccountByNameHandler} 
+                >
+                </c-search-input>
+            </div>
+
+            <div class="slds-col slds-grid slds-grid_vertical-align-center slds-gutters">
+                <template for:each={currentFilters} for:item="currentFilter">
+                    <div key={currentFilter} class="slds-col">
+                        <c-filter-dropdown 
+                            onaccountfilter={handleAccountFilter} 
+                            filter-type={currentFilter} 
+                            filter-options={filterOptions}>
+                        </c-filter-dropdown>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <template lwc:if={noAccountsFound}>
+            <p>Sorry, we didn't find any accounts</p>
+        </template>
+        <template lwc:else>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column
+            >
+            </lightning-datatable>
+        </template>
+        
+        <template lwc:if={buttons}>
+            <c-pagination-buttons 
+                is-multiple-pages={isMultiplePages} 
+                current-page={currentPage} 
+                buttons={buttons}
+                is-next-button-disabled={isNextButtonDisabled}
+                is-previous-button-disabled={isPreviousButtonDisabled}
+                is-part-btn-displayed={isPartBtnDisplayed}
+                onpagechange={handlePageChange}>
+            </c-pagination-buttons>
+        </template>
+    </lightning-card>
+</template>

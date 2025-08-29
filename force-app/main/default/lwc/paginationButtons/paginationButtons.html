@@ -1,0 +1,36 @@
+<template>
+    <div class="buttons-wrapper">
+        <template lwc:if={isMultiplePages}>
+            <template lwc:if={isPartBtnDisplayed}>
+                <lightning-button
+                    variant="outline-brand"
+                    key={backBtnLabel}
+                    label={backBtnLabel}
+                    onclick={handlePreviousPageClick}
+                    disabled={isPreviousButtonDisabled}
+                    class="slds-m-left_x-small">
+                </lightning-button>
+            </template>
+            <template for:each={buttons} for:item="buttonInfo">
+                <lightning-button
+                    key={buttonInfo.buttonTitle}
+                    variant={buttonInfo.btnStyle}
+                    label={buttonInfo.buttonTitle}
+                    value={buttonInfo.buttonTitle}
+                    onclick={handlePageClick}
+                >
+                </lightning-button>
+            </template>
+            <template lwc:if={isPartBtnDisplayed}>
+                <lightning-button
+                    variant="outline-brand"
+                    key={nextBtnLabel}
+                    label={nextBtnLabel}
+                    onclick={handleNextPageClick}
+                    disabled={isNextButtonDisabled}
+                >
+                </lightning-button>
+            </template>
+        </template>
+    </div>
+</template>
